@@ -62,5 +62,16 @@ export class TeacherService {
         };
     }
 
-
+    async deleteTeacher(id: number) {
+        const teachers: Teacher[] = await this.fs.readFile<Teacher>("teachers.json")
+        const index = teachers.findIndex((t) => t.id === id);
+        if (index === -1) {
+            throw new NotFoundException(`Teacher with id ${id} not found`);
+        }
+        teachers.splice(index, 1);
+        await this.fs.writeFile("teachers.json", teachers);
+        return {
+            message: "Teacher deleted successfully"
+        };
+    }
 }
