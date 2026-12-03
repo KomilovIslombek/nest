@@ -1,6 +1,6 @@
-import { Body, Controller, Get, Param, ParseIntPipe, Post } from "@nestjs/common";
+import { Body, Controller, Get, Param, ParseIntPipe, Patch, Post } from "@nestjs/common";
 import { TeacherService } from "./teacher.service.js";
-import { TeacherDto } from "../dto/teacher.dto.js";
+import { TeacherDto, UpdateTeacherDto } from "../dto/teacher.dto.js";
 
 @Controller("teachers")
 export class TeacherController {
@@ -19,5 +19,10 @@ export class TeacherController {
     @Post()
     async createTeacher(@Body() body: TeacherDto) {
         return await this.teacherService.createTeacher(body);
+    }
+
+    @Patch(":id")
+    async updateTeacher(@Param("id", ParseIntPipe) id: number, @Body() body: UpdateTeacherDto) {
+        return await this.teacherService.updateTeacher(id, body);
     }
 }
