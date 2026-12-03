@@ -11,7 +11,7 @@
 ## Left to do in lesson 1
 
 - Users: stop PATCH from creating duplicate usernames
-- Teachers (list and create done; next: find one by id)
+- Teachers (list, create and find done; next: update)
 - Students
 
 ## Decisions

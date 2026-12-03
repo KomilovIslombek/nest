@@ -30,7 +30,8 @@ yarn start:dev
 | DELETE | `/users/:id` | Delete a user | Built |
 | GET | `/teachers` | All teachers | Built |
 | POST | `/teachers` | Create a teacher; 409 if the name is taken | Built |
-| - | `/teachers` | Find, update, delete | Planned |
+| GET | `/teachers/:id` | One teacher by id; 404 if not found | Built |
+| - | `/teachers` | Update, delete | Planned |
 | - | `/students` | Students | Planned |
 
 The users in `db/users.json` are made-up sample data.
