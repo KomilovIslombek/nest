@@ -1,4 +1,4 @@
-import { ConflictException, Injectable } from "@nestjs/common";
+import { ConflictException, Injectable, NotFoundException } from "@nestjs/common";
 import { FS } from "../helper/FS.js";
 import { Teacher } from "../common/types.js";
 
@@ -6,6 +6,15 @@ import { Teacher } from "../common/types.js";
 @Injectable()
 export class TeacherService {
     constructor(private readonly fs: FS) {}
+
+    async getTeacherById(id: number) {
+        const teachers = await this.fs.readFile<Teacher>("teachers.json")
+        const teacher = teachers.find((t) => t.id === id)
+        if (!teacher) {
+            throw new NotFoundException(`Teacher with id ${id} not found`);
+        }
+        return teacher;
+    }
 
     async getTeachers() {
         const teachers = await this.fs.readFile<Teacher>("teachers.json")

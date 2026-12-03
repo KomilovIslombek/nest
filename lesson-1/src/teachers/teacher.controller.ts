@@ -1,10 +1,15 @@
-import { Body, Controller, Get, Post } from "@nestjs/common";
+import { Body, Controller, Get, Param, ParseIntPipe, Post } from "@nestjs/common";
 import { TeacherService } from "./teacher.service.js";
 import { TeacherDto } from "../dto/teacher.dto.js";
 
 @Controller("teachers")
 export class TeacherController {
     constructor(private readonly teacherService: TeacherService) {}
+
+    @Get(":id")
+    async getTeacherById(@Param("id", ParseIntPipe) id: number) {
+        return await this.teacherService.getTeacherById(id);
+    }
 
     @Get()
     async getTeachers() {
