@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException } from "@nestjs/common";
 import { FS } from "../helper/FS.js";
 import { User } from "../common/types.js";
+import { UserDto } from "../dto/user.dto.js";
 
 @Injectable()
 export class UserService {
@@ -28,9 +29,37 @@ export class UserService {
 
     async createUser(user: User) {
         let data: User[] = await this.fs.readFile("users.json");
-        user.id = data.length + 1;
+        user.id = (data.at(-1)?.id ?? 0) + 1;
         data.push(user);
         await this.fs.writeFile("users.json", data);
-        return true;
+        return {
+            message: "User created successfully"
+        };
+    }
+
+    async updateUser(id: number, user: UserDto) {
+        let data: User[] = await this.fs.readFile("users.json");
+        let index = data.findIndex((user) => user.id === id);
+        if(index === -1) {
+            throw new NotFoundException(`User with id ${id} not found`);
+        }
+        data[index] = { ...data[index], ...user };
+        await this.fs.writeFile("users.json", data);
+        return {
+            message: "User updated successfully"
+        };
+    }
+
+    async deleteUser(id: number) {
+        let data: User[] = await this.fs.readFile("users.json");
+        let index = data.findIndex((user) => user.id === id);
+        if(index === -1) {
+            throw new NotFoundException(`User with id ${id} not found`);
+        }
+        data.splice(index, 1);
+        await this.fs.writeFile("users.json", data);
+        return {
+            message: "User deleted successfully"
+        };
     }
 }
