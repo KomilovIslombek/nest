@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from "@nestjs/common";
+import { ConflictException, Injectable, NotFoundException } from "@nestjs/common";
 import { FS } from "../helper/FS.js";
 import { User } from "../common/types.js";
 import { UserDto } from "../dto/user.dto.js";
@@ -30,6 +30,11 @@ export class UserService {
 
     async createUser(user: User) {
         let data: User[] = await this.fs.readFile<User>("users.json");
+        
+        if (data.some(u => u.username.toLocaleLowerCase() === user.username.toLocaleLowerCase())) {
+            throw new ConflictException("User with this username already exists");
+        }
+
         user.id = (data.at(-1)?.id ?? 0) + 1;
         data.push(user);
         await this.fs.writeFile("users.json", data);
