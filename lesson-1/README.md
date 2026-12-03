@@ -25,11 +25,12 @@ yarn start:dev
 | --- | --- | --- | --- |
 | GET | `/users` | All users, without passwords | Built |
 | GET | `/users/:id` | One user by id; 404 if not found | Built |
-| POST | `/users` | Create a user | Built |
+| POST | `/users` | Create a user; 409 if the username is taken | Built |
 | PATCH | `/users/:id` | Update a user; needs both username and password | Built |
 | DELETE | `/users/:id` | Delete a user | Built |
 | GET | `/teachers` | All teachers | Built |
-| - | `/teachers` | Find, create, update, delete | Planned |
+| POST | `/teachers` | Create a teacher; 409 if the name is taken | Built |
+| - | `/teachers` | Find, update, delete | Planned |
 | - | `/students` | Students | Planned |
 
 The users in `db/users.json` are made-up sample data.
