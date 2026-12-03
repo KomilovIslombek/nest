@@ -24,3 +24,4 @@
 - 2026-12-03: repo set up, lesson 1 history moved in.
 - 2026-12-03: users create, read, update and delete finished.
 - 2026-12-03: generic FS, hidden user password, teacher type and DTO.
+- 2026-12-03: teachers create, read, update and delete finished; Postman collection added.

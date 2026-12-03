@@ -1,8 +1,8 @@
-# Lesson 1: Users API
+# Lesson 1: Users and Teachers API
 
-A small NestJS API that keeps users in a JSON file (`db/users.json`).
+A small NestJS API that keeps users and teachers in JSON files (`db/`).
 
-**Status:** users are done; teachers and students are still to do
+**Status:** users and teachers work; search by subject and students are not built yet
 
 ## Topics
 
@@ -18,6 +18,12 @@ yarn install
 cp .env.example .env
 yarn start:dev
 ```
+
+## Test with Postman
+
+1. Start the app.
+2. In Postman, click **Import** and choose `postman/lesson-1.postman_collection.json`.
+3. Run the collection in order. It deletes the data it creates.
 
 ## API
 
