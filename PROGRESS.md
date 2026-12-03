@@ -10,9 +10,8 @@
 
 ## Left to do in lesson 1
 
-- Teachers
+- Teachers (type and DTO done; next: list all teachers)
 - Students
-- Stop `GET /users/:id` from returning the password
 
 ## Decisions
 
@@ -23,3 +22,4 @@
 
 - 2026-12-03: repo set up, lesson 1 history moved in.
 - 2026-12-03: users create, read, update and delete finished.
+- 2026-12-03: generic FS, hidden user password, teacher type and DTO.
