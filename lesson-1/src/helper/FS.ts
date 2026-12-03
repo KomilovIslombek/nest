@@ -1,7 +1,6 @@
 import { Injectable, InternalServerErrorException, NotFoundException } from "@nestjs/common";
-import * as fs from "fs/promises"
+import * as fs from "fs/promises";
 import * as path from "path";
-import { User } from "../common/types.js";
 
 @Injectable()
 export class FS {
@@ -9,7 +8,7 @@ export class FS {
         return path.join(process.cwd(), 'db', fileName);
     }
 
-    async readFile(fileName: string): Promise<User[]> {
+    async readFile<T>(fileName: string): Promise<T[]> {
         const filePath = this.resolvePath(fileName);
         console.log(`Reading file: ${filePath}`);
         try {
@@ -24,7 +23,7 @@ export class FS {
         }
     }
 
-    async writeFile(fileName: string, data: User[]): Promise<void> {
+    async writeFile<T>(fileName: string, data: T[]): Promise<void> {
         const filePath = this.resolvePath(fileName);
         console.log(`Writing file: ${filePath}`);
         try {
