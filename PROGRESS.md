@@ -6,12 +6,12 @@
 
 | Lesson | Status |
 | --- | --- |
-| Lesson 1: users API | In progress |
+| Lesson 1: users (done), teachers, students | In progress |
 
 ## Left to do in lesson 1
 
-- Write the DTO class in `src/dto/user.dto.ts`
-- Finish `POST /users` (the service call is commented out)
+- Teachers
+- Students
 - Stop `GET /users/:id` from returning the password
 
 ## Decisions
@@ -22,3 +22,4 @@
 ## Done
 
 - 2026-12-03: repo set up, lesson 1 history moved in.
+- 2026-12-03: users create, read, update and delete finished.
