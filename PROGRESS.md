@@ -6,13 +6,13 @@
 
 | Lesson | Status |
 | --- | --- |
-| Lesson 1: users API | In progress |
+| Lesson 1: users (done), teachers, students | In progress |
 
 ## Left to do in lesson 1
 
-- Write the DTO class in `src/dto/user.dto.ts`
-- Finish `POST /users` (the service call is commented out)
-- Stop `GET /users/:id` from returning the password
+- Users: stop PATCH from creating duplicate usernames
+- Teachers (create, read, update and delete done; next: search by subject)
+- Students
 
 ## Decisions
 
@@ -22,3 +22,6 @@
 ## Done
 
 - 2026-12-03: repo set up, lesson 1 history moved in.
+- 2026-12-03: users create, read, update and delete finished.
+- 2026-12-03: generic FS, hidden user password, teacher type and DTO.
+- 2026-12-03: teachers create, read, update and delete finished; Postman collection added.
