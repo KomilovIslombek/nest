@@ -22,5 +22,15 @@ export class FS {
         }
             throw new InternalServerErrorException(`Failed to read file: ${error.message}`);
         }
-  }
+    }
+
+    async writeFile(fileName: string, data: User[]): Promise<void> {
+        const filePath = this.resolvePath(fileName);
+        console.log(`Writing file: ${filePath}`);
+        try {
+            await fs.writeFile(filePath, JSON.stringify(data, null, 2), 'utf-8');
+        } catch (error: Error | any) {
+            throw new InternalServerErrorException(`Failed to write file: ${error.message}`);
+        }
+    }
 }
