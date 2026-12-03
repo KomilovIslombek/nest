@@ -28,7 +28,8 @@ yarn start:dev
 | POST | `/users` | Create a user | Built |
 | PATCH | `/users/:id` | Update a user; needs both username and password | Built |
 | DELETE | `/users/:id` | Delete a user | Built |
-| - | `/teachers` | Teachers | Planned |
+| GET | `/teachers` | All teachers | Built |
+| - | `/teachers` | Find, create, update, delete | Planned |
 | - | `/students` | Students | Planned |
 
 The users in `db/users.json` are made-up sample data.

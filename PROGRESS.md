@@ -10,7 +10,7 @@
 
 ## Left to do in lesson 1
 
-- Teachers (type and DTO done; next: list all teachers)
+- Teachers (list done; next: create a teacher)
 - Students
 
 ## Decisions
