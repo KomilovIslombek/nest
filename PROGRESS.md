@@ -7,6 +7,7 @@
 | Lesson | Status |
 | --- | --- |
 | Lesson 1: users API | In progress |
+| Revising: Nest + Prisma + Postgres | In progress (branch `revising`, draft PR) |
 
 ## Left to do in lesson 1
 
@@ -18,7 +19,9 @@
 
 - One repo for all lessons, one folder per lesson.
 - One branch and one pull request per lesson; tag `lesson-N-done` after merging.
+- `revising/` uses pnpm (not Yarn) and keeps the Prisma client in `generated/` outside `src`, like the course.
 
 ## Done
 
 - 2026-12-03: repo set up, lesson 1 history moved in.
+- 2026-12-10: `revising` app set up: Prisma 7 connected to PostgreSQL, build fixed for `generated/` outside `src`.
