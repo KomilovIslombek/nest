@@ -5,6 +5,7 @@ My NestJS lessons, one folder per lesson. Each folder is a separate app with its
 | Lesson | Topic | Status |
 | --- | --- | --- |
 | [Lesson 1](lesson-1) | Users API: modules, controllers, services, validation | In progress |
+| [Revising](revising) | NestJS + Prisma 7 + PostgreSQL (pnpm, ES modules) | In progress |
 
 ## Run a lesson
 
