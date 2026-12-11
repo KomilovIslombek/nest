@@ -1,0 +1,10 @@
+import { IsMobilePhone, IsNotEmpty, IsString } from 'class-validator';
+
+export class LoginDto {
+  @IsMobilePhone('uz-UZ')
+  phone: string;
+
+  @IsString()
+  @IsNotEmpty()
+  password: string;
+}

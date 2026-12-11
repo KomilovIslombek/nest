@@ -27,3 +27,4 @@
 - 2026-12-10: `revising` app set up: Prisma 7 connected to PostgreSQL, build fixed for `generated/` outside `src`.
 - 2026-12-11: `revising` register endpoint: argon2 hashing, JWT access token, validation, `role` column migration. `@prisma/client` added to package.json (pnpm had pruned it).
 - 2026-12-11: `revising` Swagger UI at `/swagger` with bearer auth; DTO schemas come from the CLI plugin.
+- 2026-12-11: `revising` login + refresh tokens (separate secret, 7 days, hashed in `User.refreshToken`, rotated on every refresh). Access token now 15 min.

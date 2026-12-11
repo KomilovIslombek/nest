@@ -24,4 +24,5 @@ model User {
   phone String
   password String
   role Roles @default(student)
+  refreshToken String? // argon2 hash of the current refresh token
 }

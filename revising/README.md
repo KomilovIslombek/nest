@@ -18,7 +18,7 @@ You need Node.js 24, pnpm and a local PostgreSQL.
 ```bash
 cd nest/revising
 pnpm install
-cp .env.example .env          # then set your Postgres password and a JWT_SECRET
+cp .env.example .env          # then set your Postgres password, JWT_SECRET and JWT_REFRESH_SECRET
 pnpm prisma migrate dev --config prisma7.config.ts
 pnpm prisma generate --config prisma7.config.ts
 pnpm start:dev
@@ -31,7 +31,13 @@ The app runs at http://localhost:5000, with interactive API docs (Swagger UI) at
 | Method | Path | Body | Returns |
 |---|---|---|---|
 | GET | `/users` | | all users |
-| POST | `/auth/register` | `fullname`, `phone` (+998…), `password` (6+), optional `role` (`admin`/`teacher`/`student`) | `201` + `accessToken` (1 h); `409` if the phone is taken; `400` on invalid input |
+| POST | `/auth/register` | `fullname`, `phone` (+998…), `password` (6+), optional `role` (`admin`/`teacher`/`student`) | `201` + tokens; `409` if the phone is taken |
+| POST | `/auth/login` | `phone`, `password` | `200` + tokens; `401` on wrong phone or password |
+| POST | `/auth/refresh` | `refreshToken` | `200` + a new pair of tokens; `401` if the token is invalid, expired or already used |
+
+"Tokens" means an `accessToken` (15 min, signed with `JWT_SECRET`) and a `refreshToken` (7 days, signed with
+`JWT_REFRESH_SECRET`). Only an argon2 hash of the user's latest refresh token is stored, and every refresh
+replaces it (rotation), so each refresh token works once. Invalid input returns `400` on every route.
 
 ## Structure
 
@@ -49,6 +55,7 @@ and the build entry point is `dist/src/main.js`.
 
 ## Status
 
-- Done: Nest app, Prisma connected to PostgreSQL, `User` model with a `Roles` enum, `POST /auth/register`.
+- Done: Nest app, Prisma connected to PostgreSQL, `User` model with a `Roles` enum, register.
 - Swagger docs at `/swagger`; DTOs are documented automatically by the `@nestjs/swagger` CLI plugin (`nest-cli.json`).
-- Next: login.
+- Login and refresh tokens with rotation.
+- Next: a JWT guard to protect routes, and logout (clear the stored refresh token).
