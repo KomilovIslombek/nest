@@ -25,3 +25,4 @@
 
 - 2026-12-03: repo set up, lesson 1 history moved in.
 - 2026-12-10: `revising` app set up: Prisma 7 connected to PostgreSQL, build fixed for `generated/` outside `src`.
+- 2026-12-11: `revising` register endpoint: argon2 hashing, JWT access token, validation, `role` column migration. `@prisma/client` added to package.json (pnpm had pruned it).
