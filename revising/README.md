@@ -24,7 +24,7 @@ pnpm prisma generate --config prisma7.config.ts
 pnpm start:dev
 ```
 
-The app runs at http://localhost:5000.
+The app runs at http://localhost:5000, with interactive API docs (Swagger UI) at http://localhost:5000/swagger.
 
 ## API
 
@@ -50,4 +50,5 @@ and the build entry point is `dist/src/main.js`.
 ## Status
 
 - Done: Nest app, Prisma connected to PostgreSQL, `User` model with a `Roles` enum, `POST /auth/register`.
-- Next: login, Swagger docs (package installed, not wired up yet).
+- Swagger docs at `/swagger`; DTOs are documented automatically by the `@nestjs/swagger` CLI plugin (`nest-cli.json`).
+- Next: login.
