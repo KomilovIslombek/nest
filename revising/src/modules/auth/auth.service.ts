@@ -11,8 +11,7 @@ import { PrismaService } from '../../core/db/prisma.service.js';
 import { LoginDto } from './dto/login.dto.js';
 import { RegisterDto } from './dto/register.dto.js';
 import type { Roles } from '../../../generated/prisma/enums.js';
-
-type JwtPayload = { sub: number; role: Roles };
+import type { JwtPayload } from './types/jwt-payload.js';
 
 const REFRESH_TOKEN_TTL = '7d';
 
@@ -92,6 +91,16 @@ export class AuthService {
       message: 'Tokens refreshed',
       ...(await this.issueTokens(user)),
     };
+  }
+
+  /** Forgets the stored refresh token, so no refresh token of this user works any more. */
+  async logout(userId: number) {
+    await this.prisma.user.update({
+      where: { id: userId },
+      data: { refreshToken: null },
+    });
+
+    return { success: true, message: 'Logged out successfully' };
   }
 
   private get refreshSecret() {

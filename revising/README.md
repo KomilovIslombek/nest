@@ -34,6 +34,7 @@ The app runs at http://localhost:5000, with interactive API docs (Swagger UI) at
 | POST | `/auth/register` | `fullname`, `phone` (+998…), `password` (6+), optional `role` (`admin`/`teacher`/`student`) | `201` + tokens; `409` if the phone is taken |
 | POST | `/auth/login` | `phone`, `password` | `200` + tokens; `401` on wrong phone or password |
 | POST | `/auth/refresh` | `refreshToken` | `200` + a new pair of tokens; `401` if the token is invalid, expired or already used |
+| POST | `/auth/logout` | none; needs `Authorization: Bearer <accessToken>` | `200`; the stored refresh token is cleared, so no refresh token of that user works any more |
 
 "Tokens" means an `accessToken` (15 min, signed with `JWT_SECRET`) and a `refreshToken` (7 days, signed with
 `JWT_REFRESH_SECRET`). Only an argon2 hash of the user's latest refresh token is stored, and every refresh
@@ -46,7 +47,7 @@ prisma/              schema and migrations
 prisma7.config.ts    Prisma CLI config (pass --config to every prisma command)
 generated/prisma/    generated Prisma client (git-ignored; made by `prisma generate`)
 src/core/db/         PrismaModule (global) and PrismaService
-src/modules/auth/    register endpoint, DTO, JWT setup
+src/modules/auth/    register/login/refresh/logout, DTOs, JWT setup, JwtAuthGuard, @CurrentUser()
 src/                 app module, controller, service
 ```
 
@@ -58,4 +59,5 @@ and the build entry point is `dist/src/main.js`.
 - Done: Nest app, Prisma connected to PostgreSQL, `User` model with a `Roles` enum, register.
 - Swagger docs at `/swagger`; DTOs are documented automatically by the `@nestjs/swagger` CLI plugin (`nest-cli.json`).
 - Login and refresh tokens with rotation.
-- Next: a JWT guard to protect routes, and logout (clear the stored refresh token).
+- `JwtAuthGuard` (`src/modules/auth/guards/`) protects a route with `@UseGuards(JwtAuthGuard)`; `@CurrentUser()` gives the handler the token payload `{ sub, role }`. Logout uses both.
+- Next: a roles guard (e.g. admin-only routes).
