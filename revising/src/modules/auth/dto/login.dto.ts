@@ -1,10 +1,4 @@
-import { IsMobilePhone, IsNotEmpty, IsString } from 'class-validator';
+import { PickType } from '@nestjs/swagger';
+import { RegisterDto } from './register.dto.js';
 
-export class LoginDto {
-  @IsMobilePhone('uz-UZ')
-  phone: string;
-
-  @IsString()
-  @IsNotEmpty()
-  password: string;
-}
+export class LoginDto extends PickType(RegisterDto, ['phone', 'password']) {}
